@@ -49,12 +49,127 @@ jobs:
     steps:
     - name: Checkout repo
       uses: actions/checkout@v7
+    - name: Build site
+      shell: pwsh
+      env:
+        GITHUB_REPOSITORY: ${{ github.repository }}
+      run: |
+        # ----------------------------------------------------------------
+        # Configuration
+        # ----------------------------------------------------------------
+
+        $staticDir = Join-Path $env:GITHUB_WORKSPACE "site/static"
+        $templatesDir = Join-Path $env:GITHUB_WORKSPACE "site/templates"
+        $outputDir = Join-Path $env:GITHUB_WORKSPACE "_site"
+
+        # Whether to fail when rendered templates contain unresolved
+        # placeholders matching the __PLACEHOLDER__ format.
+        $checkUnresolvedPlaceholders = $true
+
+        # Global template replacements.
+        # Keys are automatically wrapped in double underscores.
+        $owner, $repo = $env:GITHUB_REPOSITORY.Split('/', 2)
+
+        $replacements = @{
+            GITHUB_USER = $owner
+            GITHUB_REPO = $repo
+        }
+
+        # ----------------------------------------------------------------
+        # Prepare output directory
+        # ----------------------------------------------------------------
+
+        if (Test-Path -LiteralPath $outputDir) {
+            Remove-Item -LiteralPath $outputDir -Recurse -Force
+        }
+
+        New-Item -ItemType Directory -Path $outputDir -Force |
+            Out-Null
+
+        # Copy static site contents into the output directory.
+        Get-ChildItem -LiteralPath $staticDir -Force |
+            Copy-Item -Destination $outputDir -Recurse -Force
+
+        # ----------------------------------------------------------------
+        # Render templates
+        # ----------------------------------------------------------------
+
+        $templates = Get-ChildItem -LiteralPath $templatesDir -File -Recurse |
+            Where-Object {
+                $_.Name.EndsWith(".in", [StringComparison]::OrdinalIgnoreCase)
+            }
+
+        foreach ($template in $templates) {
+            # Preserve the template's relative directory structure.
+            $relativePath = [IO.Path]::GetRelativePath(
+                $templatesDir,
+                $template.FullName
+            )
+
+            # Remove the trailing .in extension.
+            $relativeOutputPath = $relativePath.Substring(
+                0,
+                $relativePath.Length - 3
+            )
+
+            $destinationPath = Join-Path $outputDir $relativeOutputPath
+
+            # Never overwrite an existing file or directory.
+            if (Test-Path -LiteralPath $destinationPath) {
+                throw "Template destination already exists: $destinationPath"
+            }
+
+            $destinationDir = Split-Path -Parent $destinationPath
+
+            New-Item -ItemType Directory -Path $destinationDir -Force |
+                Out-Null
+
+            # Read and substitute placeholders.
+            $content = [IO.File]::ReadAllText($template.FullName)
+
+            foreach ($key in $replacements.Keys) {
+                $placeholder = "__${key}__"
+                $content = $content.Replace(
+                    $placeholder,
+                    [string]$replacements[$key]
+                )
+            }
+
+            # Optionally check for unresolved placeholders.
+            if ($checkUnresolvedPlaceholders) {
+                $unresolved = [regex]::Matches(
+                    $content,
+                    '__[A-Za-z0-9][A-Za-z0-9_]*__'
+                )
+
+                if ($unresolved.Count -gt 0) {
+                    $placeholders = $unresolved |
+                        ForEach-Object { $_.Value } |
+                        Sort-Object -Unique
+
+                    throw "Unresolved placeholders in '$relativePath': $($placeholders -join ', ')"
+                }
+            }
+
+            # Write UTF-8 without a BOM.
+            [IO.File]::WriteAllText(
+                $destinationPath,
+                $content,
+                [Text.UTF8Encoding]::new($false)
+            )
+
+            Write-Host "Rendered: $relativePath -> $relativeOutputPath"
+        }
+
+        Write-Host "Site generated at: $outputDir"
+
     - name: Setup pages
       uses: actions/configure-pages@v6
     - name: Upload pages artifact
       uses: actions/upload-pages-artifact@v5
       with:
-        path: ${{ github.workspace }}/site
+        path: ${{ github.workspace }}/_site
+
     - name: Deploy pages artifact
       id: page-deployment
       uses: actions/deploy-pages@v5
