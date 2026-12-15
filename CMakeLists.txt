@@ -13,7 +13,7 @@ project(CLIFp
 
 # Get helper scripts
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchOBCMake.cmake)
-fetch_ob_cmake("bb3828659da1e5863c0f689364c4ecdf633581a2")
+fetch_ob_cmake("b063022f60b83e64faf186feca3f1b965c2be9be")
 
 # Initialize project according to standard rules
 include(OB/Project)

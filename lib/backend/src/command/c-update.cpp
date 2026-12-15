@@ -16,6 +16,7 @@
 #include "task/t-extract.h"
 #include "task/t-exec.h"
 #include "utility.h"
+#include "_backend_project_vars.h"
 
 //===============================================================================================================
 // CUpdateError
@@ -157,7 +158,7 @@ CUpdateError CUpdate::getLatestReleaseData(ReleaseData& data) const
     QNetworkAccessManager nm;
     nm.setAutoDeleteReplies(true);
     nm.setTransferTimeout(2000);
-    QNetworkRequest req(u"https://api.github.com/repos/oblivioncth/CLIFp/releases/latest"_s);
+    QNetworkRequest req(u"" PROJECT_GITHUB_API_URL "/releases/latest"_s);
     req.setRawHeader("Accept"_ba, "application/vnd.github+json"_ba);
 
     // Get
