@@ -163,6 +163,61 @@ jobs:
 
         Write-Host "Site generated at: $outputDir"
 
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.x"
+    - name: Install MkDocs
+      run: python -m pip install mkdocs-material mkdocs-github-admonitions-plugin
+    - name: Stage documentation
+      shell: pwsh
+      run: |
+        $docsDir = Join-Path $env:GITHUB_WORKSPACE "site/docs"
+        $docContentDir = Join-Path $docsDir "doc"
+
+        New-Item -ItemType Directory -Path $docContentDir -Force |
+            Out-Null
+
+        Copy-Item `
+            -LiteralPath (Join-Path $env:GITHUB_WORKSPACE "README.md") `
+            -Destination (Join-Path $docsDir "index.md")
+
+        Get-ChildItem -LiteralPath (Join-Path $env:GITHUB_WORKSPACE "doc") -Force |
+            Copy-Item -Destination $docContentDir -Recurse -Force
+    - name: Build documentation
+      shell: pwsh
+      env:
+        GITHUB_REPOSITORY: ${{ github.repository }}
+      run: |
+        $owner, $repo = $env:GITHUB_REPOSITORY.Split('/', 2)
+        $env:MKDOCS_SITE_URL = "https://$owner.github.io/$repo/"
+
+        @'
+        import os
+        from mkdocs.commands.build import build
+        from mkdocs.config import load_config
+
+        config = load_config(
+            config_file="site/mkdocs.yml",
+            site_url=os.environ["MKDOCS_SITE_URL"],
+        )
+        build(config)
+        '@ | python -
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "MkDocs build failed."
+        }
+    - name: Merge documentation into Pages site
+      shell: pwsh
+      run: |
+        $docsOutputDir = Join-Path $env:GITHUB_WORKSPACE "_site-mkdocs"
+        $outputDir = Join-Path $env:GITHUB_WORKSPACE "_site"
+
+        Get-ChildItem -LiteralPath $docsOutputDir -Force |
+            Copy-Item -Destination $outputDir -Recurse -Force
+
+        Remove-Item -LiteralPath $docsOutputDir -Recurse -Force
+
     - name: Setup pages
       uses: actions/configure-pages@v6
     - name: Upload pages artifact

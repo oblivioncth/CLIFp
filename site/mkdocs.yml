@@ -1,0 +1,27 @@
+site_name: CLIFp Documentation
+# site_url: This is supplied at build time from GITHUB_REPOSITORY in the Pages workflow
+
+docs_dir: docs
+site_dir: ../_site-mkdocs
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - gh-admonitions
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Documentation:
+      - Usage: doc/USAGE.md
+      - Full Commands + Options: doc/COMMANDS.md
+      - Release Builds: doc/RELEASE-BUILDS.md
+      - Building: doc/BUILDING.md
+      - Frontends: doc/FRONTENDS.md
