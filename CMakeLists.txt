@@ -88,7 +88,7 @@ endif()
 
 include(OB/FetchQx)
 ob_fetch_qx(
-    REF "eab390f0ac64cc2bcce79f8a8b581f78488b6bf3"
+    REF "e8c57fc08c8010ca532fa8a800b19ffd12f5228b"
     COMPONENTS
         ${CLIFP_QX_COMPONENTS}
 )
