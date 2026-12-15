@@ -136,4 +136,4 @@ See [BUILDING](doc/BUILDING.md) for how to build the tool locally.
 
 ## More Information
 
-For additional information, look within the [doc folder](doc/TOC.md).
+For additional information, see the [documentation site](https://oblivioncth.github.io/CLIFp/) or look within the [docs folder](doc/USAGE.md).
