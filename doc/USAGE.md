@@ -45,7 +45,7 @@ Or if feeling spontaneous, use the `-r` switch, followed by a library filter to 
 
     CLIFp play -r game
 
-See the [Full Commands + Options Documentation](doc/COMMANDS.md) section for more information.
+See the [Full Commands + Options Documentation](COMMANDS.md) section for more information.
 
 **Direct Execution:**
 The legacy approach is to use the **run** command with the **--app** and **--param** switches. This will start Flashpoint's services and then start the application specified with the provided parameters:
