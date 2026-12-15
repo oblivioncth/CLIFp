@@ -59,7 +59,7 @@ set(CLIFP_QT_OPTIONAL_COMPONENTS
 )
 
 if(CMAKE_SYSTEM_NAME STREQUAL Linux)
-     list(APPEND CLIFP_QT_COMPONENTS WaylandClient) # To enable wayland support
+    list(APPEND CLIFP_QT_COMPONENTS WaylandClient) # To enable wayland support
 endif()
 
 # Find Qt package
