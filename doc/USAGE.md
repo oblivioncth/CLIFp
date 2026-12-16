@@ -1,7 +1,7 @@
 ﻿# Usage
 
 ## Original Usage
-CLIFp was originally created for use with its sister project [FIL (Flashpoint Importer for Launchers)](https://github.com/oblivioncth/FIL) to facilitate the inclusion of Flashpoint in to LaunchBox and other frontend collections. The operation of CLIFp is completely automated when used in this manner.
+CLIFp was originally created for use with its sister project [FIL (Flashpoint Importer for Launchers)](https://github.com/FlashpointProject/FIL) to facilitate the inclusion of Flashpoint in to LaunchBox and other frontend collections. The operation of CLIFp is completely automated when used in this manner.
 
 It was later refined to also be used directly with the Flashpoint project to allow users to create shortcuts and leverage other benefits of a CLI.
 

@@ -7,7 +7,7 @@ assignees: oblivioncth
 
 ---
 ### STOP
-If this is a bug that actually pertains to FIL (the launcher import tool) please use the issue tracker for [that repository](https://github.com/oblivioncth/FIL/issues) instead.
+If this is a bug that actually pertains to FIL (the launcher import tool) please use the issue tracker for [that repository](https://github.com/FlashpointProject/FIL/issues) instead.
 
 ### When submitting a bug please use this template as an example:
 **MAKE SURE TO ATTACH YOUR CLIFP.LOG FILE**

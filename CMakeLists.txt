@@ -19,8 +19,11 @@ fetch_ob_cmake("b063022f60b83e64faf186feca3f1b965c2be9be")
 include(OB/Project)
 ob_standard_project_setup(
     FORMAL_NAME "CLI Flashpoint"
-    ORGANIZATION "oblivioncth"
-    DOMAIN_GITHUB
+    ORGANIZATION "Flashpoint Archive"
+    DOMAIN "flashpointarchive"
+)
+ob_project_github_urls(
+    USER_ORG "FlashpointProject"
 )
 
 # Additional Project Variables
@@ -147,4 +150,4 @@ endif()
 #====================== CPack ==============================
 
 include(OB/Packaging)
-ob_standard_project_package(VENDOR "oblivioncth")
+ob_standard_project_package(VENDOR "${PROJECT_ORGANIZATION}")

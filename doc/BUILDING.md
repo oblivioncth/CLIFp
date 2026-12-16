@@ -11,7 +11,7 @@
 ### Dependencies
 - Qt6
 - [Qx](https://github.com/oblivioncth/Qx/)
-- [libfp](https://github.com/oblivioncth/libfp/)
+- [libfp](https://github.com/FlashpointProject/libfp/)
 - [QI-QMP](https://github.com/oblivioncth/QI-QMP/)
 - [QuaZip](https://github.com/stachenov/quazip)
 - [Neargye's Magic Enum](https://github.com/Neargye/magic_enum)
@@ -27,7 +27,7 @@ Should work with MSVC, MINGW64, clang, and gcc.
 
 ```
 # Acquire source
-git clone https://github.com/oblivioncth/CLIFp
+git clone https://github.com/FlashpointProject/CLIFp
 
 # Configure (ninja optional, but recommended)
 cmake -S CLIFp -B build-CLIFp -G "Ninja Multi-config"

@@ -1,17 +1,17 @@
 ﻿# CLIFp (Command-line Interface for Flashpoint)
-<a href="https://oblivioncth.github.io/CLIFp/select-artifact.html" target="_blank" rel="noopener noreferrer">
+<a href="https://flashpointproject.github.io/CLIFp/select-artifact.html" target="_blank" rel="noopener noreferrer">
   <img align="left" src="doc/resources/logo-download.png" width=20%>
 </a>
 
-CLIFp (pronounced "Cliff-P", or just "Cliff") is an alternative launcher for [Flashpoint Archive](https://flashpointarchive.org/) that focuses on speed and simplicity while providing access to a Flashpoint's vast library via a ripe command-line interface. This greatly increases the flexibility of Flashpoint by allowing for more direct integration with other software, such as Steam, LaunchBox, or any arbitrary application/script (see [Flashpoint Importer for Launchers](https://github.com/oblivioncth/FIL) for an example). The functionality of CLIFp should be near identical to the standard launcher for the facilities it implements.
+CLIFp (pronounced "Cliff-P", or just "Cliff") is an alternative launcher for [Flashpoint Archive](https://flashpointarchive.org/) that focuses on speed and simplicity while providing access to a Flashpoint's vast library via a ripe command-line interface. This greatly increases the flexibility of Flashpoint by allowing for more direct integration with other software, such as Steam, LaunchBox, or any arbitrary application/script (see [Flashpoint Importer for Launchers](https://github.com/FlashpointProject/FIL) for an example). The functionality of CLIFp should be near identical to the standard launcher for the facilities it implements.
 
 Other than a few pop-up dialogs used for alerts and errors, CLIFp runs completely in the background so that the only windows seen during use are the same ones present while running standard Flashpoint. It automatically terminates once the target application has exited, requiring no manual tasks or clean-up by the user.
 
-[![Dev Builds](https://github.com/oblivioncth/CLIFp/actions/workflows/build-project.yml/badge.svg?branch=dev)](https://github.com/oblivioncth/CLIFp/actions/workflows/build-project.yml)
+[![Dev Builds](https://github.com/FlashpointProject/CLIFp/actions/workflows/build-project.yml/badge.svg?branch=dev)](https://github.com/FlashpointProject/CLIFp/actions/workflows/build-project.yml)
 
 ## Quickstart
 
-Download the <a href="https://oblivioncth.github.io/CLIFp/select-artifact.html" target="_blank" rel="noopener noreferrer"> latest recommended release</a> and extract `CLIFp.exe` (`clifp` on Linux) within the `bin` folder to the root of your Flashpoint directory (Ignore `CLIFp-c`), then follow the usage examples below.
+Download the <a href="https://flashpointproject.github.io/CLIFp/select-artifact.html" target="_blank" rel="noopener noreferrer"> latest recommended release</a> and extract `CLIFp.exe` (`clifp` on Linux) within the `bin` folder to the root of your Flashpoint directory (Ignore `CLIFp-c`), then follow the usage examples below.
 
 See [RELEASE-BUILDS](doc/RELEASE-BUILDS.md) for guidance on selecting your own, for example if you need a download for another machine. 
 
@@ -66,7 +66,7 @@ See [USAGE](doc/USAGE.md) for more details.
 
 ## Support
 
-Please submit any possible bugs or issues with using the software to the [repository's issue tracker](https://github.com/oblivioncth/CLIFp/issues). If you really don't want to use GitHub, you can ping me in the Flashpoint Discord.
+Please submit any possible bugs or issues with using the software to the [repository's issue tracker](https://github.com/FlashpointProject/CLIFp/issues). If you really don't want to use GitHub, you can ping me in the Flashpoint Discord.
 
 In either case, make sure you attach your `CLIFp.log` file, which may be named differently depending on the exact version you're using.
 
@@ -87,7 +87,7 @@ Each release of this application targets a specific version series of Flashpoint
 
 Using a version of CLIFp with a version of Flashpoint different than its target version is discouraged as some features may not work correctly or at all and in some cases the utility may fail to function entirely; **however**, given its design, CLIFp is likely to continue working with newer versions of FP that are released without requiring an update, unless that new version contains significant technical changes.
 
-The title of each [release](https://stackedit.io/github.com/oblivioncth/CLIFp/releases) will indicate which version of Flashpoint it targets.
+The title of each [release](https://github.com/FlashpointProject/CLIFp/releases) will indicate which version of Flashpoint it targets.
 
 Updates will always be set to target the latest Flashpoint release, even if they were not created explicitly for compatibility reasons.
 
@@ -136,4 +136,4 @@ See [BUILDING](doc/BUILDING.md) for how to build the tool locally.
 
 ## More Information
 
-For additional information, see the [documentation site](https://oblivioncth.github.io/CLIFp/) or look within the [docs folder](doc/USAGE.md).
+For additional information, see the [documentation site](https://flashpointproject.github.io/CLIFp/) or look within the [docs folder](doc/USAGE.md).
