@@ -1,19 +1,19 @@
 #================= Project Setup ==========================
 
 # CMake
-cmake_minimum_required(VERSION 3.24.0...3.26.0)
+cmake_minimum_required(VERSION 3.24.0...3.31.0)
 
 # Project
 # NOTE: DON'T USE TRAILING ZEROS IN VERSIONS
 project(CLIFp
-    VERSION 0.9.19.1
+    VERSION 0.9.19.2
     LANGUAGES CXX
     DESCRIPTION "Command-line Interface for Flashpoint Archive"
 )
 
 # Get helper scripts
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchOBCMake.cmake)
-fetch_ob_cmake("b063022f60b83e64faf186feca3f1b965c2be9be")
+fetch_ob_cmake("v0.4.3.1")
 
 # Initialize project according to standard rules
 include(OB/Project)
@@ -91,14 +91,14 @@ endif()
 
 include(OB/FetchQx)
 ob_fetch_qx(
-    REF "e8c57fc08c8010ca532fa8a800b19ffd12f5228b"
+    REF "v0.7.3"
     COMPONENTS
         ${CLIFP_QX_COMPONENTS}
 )
 
 # Fetch libfp (build and import from source)
 include(OB/Fetchlibfp)
-ob_fetch_libfp("v0.6.2.2")
+ob_fetch_libfp("v0.6.3")
 
 # Fetch QI-QMP (build and import from source)
 include(OB/FetchQI-QMP)
