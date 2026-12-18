@@ -1,26 +1,32 @@
 #================= Project Setup ==========================
 
 # CMake
-cmake_minimum_required(VERSION 3.24.0...3.26.0)
+cmake_minimum_required(VERSION 3.24.0...3.31.0)
 
 # Project
 # NOTE: DON'T USE TRAILING ZEROS IN VERSIONS
 project(CLIFp
-    VERSION 0.9.19.1
+    VERSION 0.9.19.2
     LANGUAGES CXX
     DESCRIPTION "Command-line Interface for Flashpoint Archive"
 )
 
 # Get helper scripts
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchOBCMake.cmake)
-fetch_ob_cmake("v0.4.2")
+fetch_ob_cmake("v0.4.3.1")
 
 # Initialize project according to standard rules
 include(OB/Project)
-ob_standard_project_setup()
+ob_standard_project_setup(
+    FORMAL_NAME "CLI Flashpoint"
+    ORGANIZATION "Flashpoint Archive"
+    DOMAIN "flashpointarchive"
+)
+ob_project_github_urls(
+    USER_ORG "FlashpointProject"
+)
 
 # Additional Project Variables
-set(PROJECT_FORMAL_NAME "CLI Flashpoint")
 set(TARGET_FP_VERSION_PREFIX 14.0) # ONLY EVER USE MAJOR.MINOR (ignore rest)
 
 # Configuration options
@@ -56,7 +62,7 @@ set(CLIFP_QT_OPTIONAL_COMPONENTS
 )
 
 if(CMAKE_SYSTEM_NAME STREQUAL Linux)
-     list(APPEND CLIFP_QT_COMPONENTS WaylandClient) # To enable wayland support
+    list(APPEND CLIFP_QT_COMPONENTS WaylandClient) # To enable wayland support
 endif()
 
 # Find Qt package
@@ -85,14 +91,14 @@ endif()
 
 include(OB/FetchQx)
 ob_fetch_qx(
-    REF "v0.7.2"
+    REF "v0.7.3"
     COMPONENTS
         ${CLIFP_QX_COMPONENTS}
 )
 
 # Fetch libfp (build and import from source)
 include(OB/Fetchlibfp)
-ob_fetch_libfp("v0.6.2.2")
+ob_fetch_libfp("v0.6.3")
 
 # Fetch QI-QMP (build and import from source)
 include(OB/FetchQI-QMP)
@@ -144,4 +150,4 @@ endif()
 #====================== CPack ==============================
 
 include(OB/Packaging)
-ob_standard_project_package(VENDOR "oblivioncth")
+ob_standard_project_package(VENDOR "${PROJECT_ORGANIZATION}")

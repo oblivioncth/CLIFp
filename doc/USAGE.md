@@ -1,7 +1,7 @@
 ﻿# Usage
 
 ## Original Usage
-CLIFp was originally created for use with its sister project [FIL (Flashpoint Importer for Launchers)](https://github.com/oblivioncth/FIL) to facilitate the inclusion of Flashpoint in to LaunchBox and other frontend collections. The operation of CLIFp is completely automated when used in this manner.
+CLIFp was originally created for use with its sister project [FIL (Flashpoint Importer for Launchers)](https://github.com/FlashpointProject/FIL) to facilitate the inclusion of Flashpoint in to LaunchBox and other frontend collections. The operation of CLIFp is completely automated when used in this manner.
 
 It was later refined to also be used directly with the Flashpoint project to allow users to create shortcuts and leverage other benefits of a CLI.
 
@@ -45,7 +45,7 @@ Or if feeling spontaneous, use the `-r` switch, followed by a library filter to 
 
     CLIFp play -r game
 
-See the [Full Commands + Options Documentation](doc/COMMANDS.md) section for more information.
+See the [Full Commands + Options Documentation](COMMANDS.md) section for more information.
 
 **Direct Execution:**
 The legacy approach is to use the **run** command with the **--app** and **--param** switches. This will start Flashpoint's services and then start the application specified with the provided parameters:

@@ -58,8 +58,8 @@
     </div>
 
     <script>
-        const GITHUB_USER = "oblivioncth";
-        const GITHUB_REPO = "CLIFp";
+        const GITHUB_USER = "__GITHUB_USER__";
+        const GITHUB_REPO = "__GITHUB_REPO__";
         const RELEASES_PAGE = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`;
 
         function detectSystem() {

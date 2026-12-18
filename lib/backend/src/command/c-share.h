@@ -3,6 +3,7 @@
 
 // Project Includes
 #include "command/title-command.h"
+#include "_backend_project_vars.h"
 
 class QX_ERROR_TYPE(CShareError, "CShareError", 1216)
 {
@@ -61,7 +62,7 @@ private:
 
     // General
     static inline const QString SCHEME_TEMPLATE_STD = u"flashpoint://%1"_s;
-    static inline const QString SCHEME_TEMPLATE_UNI = u"https://oblivioncth.github.io/CLIFp/redirect.html?uuid=%1"_s;
+    static inline const QString SCHEME_TEMPLATE_UNI = u"" PROJECT_GITHUB_PAGES_URL "/redirect.html?uuid=%1"_s;
     static inline const QString SCHEME = u"flashpoint"_s;
     static inline const QString SCHEME_NAME = u"Flashpoint (via CLIFp)"_s;
 
